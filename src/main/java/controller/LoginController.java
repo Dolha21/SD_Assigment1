@@ -20,7 +20,6 @@ public class LoginController {
 
     @FXML private void handleLogin() {
         try {
-            // Updated to use the new Service layer
             UserService userService = new UserService(new UserRepository(DatabaseConnection.getConnection()));
             User user = userService.authenticate(userField.getText(), passField.getText());
 

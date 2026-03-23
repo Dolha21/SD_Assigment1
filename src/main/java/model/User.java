@@ -15,7 +15,6 @@ public class  User {
     public String getUsername() { return username; }
     public String getRole() { return role; }
 
-    // This makes the ListView show the restaurant's name nicely
     @Override
     public String toString() { return username; }
 }

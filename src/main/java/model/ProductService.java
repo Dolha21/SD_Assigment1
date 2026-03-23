@@ -17,7 +17,6 @@ public class ProductService {
     }
 
     public void addProduct(String name, double price, int restaurantId) throws Exception {
-        // Business Logic Example: Prevent negative prices or empty names
         if (price < 0) {
             throw new IllegalArgumentException("Price cannot be negative.");
         }

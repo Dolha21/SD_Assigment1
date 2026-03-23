@@ -25,7 +25,6 @@ public class MenuController {
     private ProductService productService;
     private User currentRestaurant;
 
-    // These lists handle the searching and sorting magic
     private ObservableList<Product> masterData = FXCollections.observableArrayList();
     private FilteredList<Product> filteredData;
     private SortedList<Product> sortedData;
@@ -37,7 +36,6 @@ public class MenuController {
             setupSearchAndSort();
             refreshMenu();
 
-            // Show CRUD controls only to the owner
             boolean hasAccess = Session.currentUser != null && (
                     "ADMIN".equals(Session.currentUser.getRole()) ||
                             ("RESTAURANT".equals(Session.currentUser.getRole()) && Session.currentUser.getId() == restaurant.getId())
@@ -58,10 +56,8 @@ public class MenuController {
     }
 
     private void setupSearchAndSort() {
-        // 1. Wrap the master list in a FilteredList
         filteredData = new FilteredList<>(masterData, p -> true);
 
-        // 2. Set the filter logic based on the search bar
         searchField.textProperty().addListener((obs, oldValue, newValue) -> {
             filteredData.setPredicate(product -> {
                 if (newValue == null || newValue.isEmpty()) return true;
@@ -69,10 +65,8 @@ public class MenuController {
             });
         });
 
-        // 3. Wrap the FilteredList in a SortedList
         sortedData = new SortedList<>(filteredData);
 
-        // 4. Setup the sorting dropdown
         sortComboBox.getItems().addAll("Name (A-Z)", "Price (Low-High)", "Price (High-Low)");
         sortComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal == null) return;
@@ -81,7 +75,6 @@ public class MenuController {
             else if (newVal.equals("Price (High-Low)")) sortedData.setComparator(Comparator.comparingDouble(Product::getPrice).reversed());
         });
 
-        // 5. Bind the ListView to the final sorted/filtered data
         productList.setItems(sortedData);
     }
 
