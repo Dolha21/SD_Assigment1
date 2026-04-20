@@ -21,7 +21,7 @@ public class MainController {
 
     public void initialize() {
         try {
-            userService = new UserService(new UserRepository(DatabaseConnection.getConnection()));
+            userService = new UserService(new UserRepository(DatabaseConnection.getInstance().getConnection()));
             refreshList();
             updateUIForRole();
 

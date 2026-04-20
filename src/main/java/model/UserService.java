@@ -1,7 +1,5 @@
 package model;
 
-import model.User;
-import model.UserRepository;
 import java.sql.SQLException;
 import java.util.List;
 

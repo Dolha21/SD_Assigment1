@@ -20,7 +20,7 @@ public class LoginController {
 
     @FXML private void handleLogin() {
         try {
-            UserService userService = new UserService(new UserRepository(DatabaseConnection.getConnection()));
+            UserService userService = new UserService(new UserRepository(DatabaseConnection.getInstance().getConnection()));
             User user = userService.authenticate(userField.getText(), passField.getText());
 
             if (user != null) {

@@ -13,6 +13,11 @@
         <ComboBox fx:id="sortComboBox" promptText="Sort by..."/>
     </HBox>
 
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <ComboBox fx:id="exportFormatBox" promptText="Select Format"/>
+        <Button text="Export Current View" onAction="#handleExport"/>
+    </HBox>
+
     <ListView fx:id="productList" VBox.vgrow="ALWAYS"/>
 
     <HBox fx:id="adminControls" spacing="10" visible="false" managed="false" alignment="CENTER_LEFT">
