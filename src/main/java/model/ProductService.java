@@ -35,7 +35,6 @@ public class ProductService implements EventPublisher {
         if (price < 0) throw new IllegalArgumentException("Price cannot be negative.");
         productRepo.insert(name, price, restaurantId);
 
-        // Emit Event (Create a dummy product object just for the notification data)
         notifyListeners("Created", new Product(0, name, price, restaurantId));
     }
 

@@ -12,7 +12,6 @@ public class DatabaseConnection {
     private static final String USER = "postgres";
     private static final String PASSWORD = "admin";
 
-    // Private constructor prevents instantiation from other classes
     private DatabaseConnection() {
         try {
             // Manually load the driver into memory
@@ -23,7 +22,6 @@ public class DatabaseConnection {
         }
     }
 
-    // Global access point
     public static synchronized DatabaseConnection getInstance() {
         if (instance == null) {
             instance = new DatabaseConnection();
